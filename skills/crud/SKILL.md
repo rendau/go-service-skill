@@ -10,7 +10,8 @@ description: >
   gRPC handler + DTO, proto-контракта сущности (api/proto/).
   Триггерные слова: repo, repository, репозиторий, CRUD, mobone, ModelStore, ListReq, Select,
   Upsert, getConditions, squirrel, repo.go, upsert.go, select.go, domain service, RepoDbI,
-  usecase, handler, DTO, proto, entity, сущность, grpc, gateway, api/proto.
+  usecase, handler, DTO, proto, entity, сущность, grpc, gateway, api/proto, session, auth,
+  авторизация, аутентификация, роли, права, interceptor, middleware, JWT.
 ---
 
 # CRUD — полный стек новой сущности
@@ -22,6 +23,7 @@ description: >
 - `layers/repo.md` — Repository (repo/db/)
 - `layers/usecase.md` — Usecase
 - `layers/handler.md` — gRPC Handler + DTO
+- `layers/session.md` — Session: аутентификация и проверка доступа (только если есть пользователи/роли)
 
 Плейсхолдеры в шаблонах: `<Entity>` — имя сущности в PascalCase (`Category`), `<entity>` — в нижнем
 регистре (`category`), `<idType>` — тип PK (`int64` или `string`, одинаково в Go и proto),
@@ -154,6 +156,10 @@ internal/domain/<entity>/
         ├── upsert.go         ← Upsert + DecodeUpsert
         └── children.go       ← (опц.) вложенные jsonb-модели
 
+internal/domain/session/      → session  (layers/session.md), (опц.) только при пользователях/ролях
+├── model/model.go
+└── service/service.go        ← без repo/
+
 internal/usecase/<entity>/
 ├── interfaces.go             → usecase  (layers/usecase.md)
 └── usecase.go
@@ -238,7 +244,8 @@ import (
 
 ### Usecase (`layers/usecase.md`)
 - [ ] `usecase/<entity>/interfaces.go` — публичный `ServiceI` (зависимость usecase)
-- [ ] `usecase/<entity>/usecase.go` — `Usecase`, `New()`, `validateEdit` с обязательными полями, проверка пустого id, auth placeholder
+- [ ] `usecase/<entity>/usecase.go` — `Usecase`, `New()`, `validateEdit` с обязательными полями, проверка пустого id
+- [ ] Есть пользователи/роли — проверка доступа через `sessionSvc` (`layers/session.md`); нет — без проверок
 
 ### Handler (`layers/handler.md`)
 - [ ] `handler/grpc/<entity>.go` — struct `<Entity>` с embed `<svc_name>_v1.Unsafe<Entity>ServiceServer` и `*usecase.Usecase`

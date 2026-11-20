@@ -22,6 +22,7 @@ Handler-ы и dto всех сущностей лежат в одних и тех
   `Unsafe` + имя service: `service <Entity>Service` → `Unsafe<Entity>ServiceServer`)
 - **Не объединяй сущности в один handler-struct**: методы `List` двух сервисов на одном struct не скомпилируются
 - Ошибки из usecase возвращаются как есть (interceptor обрабатывает `errs.*`)
+- Handler доступ не проверяет: session кладёт в ctx перехватчик (`layers/session.md`)
 - gRPC DTO **не протекают** в usecase и domain слои
 - Поля запроса читай через getter-ы (`req.GetId()`, `v.GetListParams()`) — они nil-safe
 - `Decode*` — proto → domain: `optional`-поля передаются указателями как есть (`Name: v.Name`);

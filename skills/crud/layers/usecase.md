@@ -20,7 +20,8 @@
 - Кейсы PK 3, 4 (id только из запроса): `Create` требует `obj.Id`
 - Ошибки валидации — `errs.Err`; с описанием поля — `errs.ErrFull{Err: errs.InvalidRequest, Desc: ..., Fields: ...}`
 - `List` проверяет размер страницы: `util.RequirePageSize(pars.ListParams, 0)` (`internal/util`)
-- Auth/permissions — в mutable методах (`// TODO: check auth/permissions`)
+- Если в сервисе есть session — доступ проверяется первыми строками метода через `sessionSvc`
+  (`layers/session.md`); нет session — проверок нет
 - Ошибки сервиса оборачиваются: `fmt.Errorf("svc.<Method>: %w", err)`
 
 > Create без единого поля упадёт в squirrel (`insert statements must have at least one set of
@@ -101,7 +102,6 @@ func (u *Usecase) Get(ctx context.Context, id <idType>) (*model.Main, error) {
 }
 
 func (u *Usecase) Create(ctx context.Context, obj *model.Edit) (<idType>, error) {
-	// TODO: check auth/permissions
 	if err := u.validateEdit(obj, true); err != nil {
 		return <zeroId>, err
 	}
@@ -116,7 +116,6 @@ func (u *Usecase) Update(ctx context.Context, id <idType>, obj *model.Edit) erro
 	if id == <zeroId> {
 		return errs.IdRequired
 	}
-	// TODO: check auth/permissions
 	if err := u.validateEdit(obj, false); err != nil {
 		return err
 	}
@@ -130,7 +129,6 @@ func (u *Usecase) Delete(ctx context.Context, id <idType>) error {
 	if id == <zeroId> {
 		return errs.IdRequired
 	}
-	// TODO: check auth/permissions
 	if err := u.svc.Delete(ctx, id); err != nil {
 		return fmt.Errorf("svc.Delete: %w", err)
 	}
