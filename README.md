@@ -7,6 +7,7 @@
 |---|---|
 | [`crud`](skills/crud/SKILL.md) | Полный стек новой сущности: proto → domain model → domain service → repo (mobone/squirrel/pgx) → usecase → gRPC handler + DTO |
 | [`golang-service`](skills/golang-service/SKILL.md) | Конвенция модулей сервисного слоя `internal/service/<module>`: фасад, порты зависимостей, транспортные модели, HTTP-клиенты внешних систем |
+| [`golang-iterators`](skills/golang-iterators/SKILL.md) | Итераторы стандартной библиотеки (`iter.Seq`, Go 1.23+/1.24+) вместо промежуточных срезов: `strings.SplitSeq`, `FieldsSeq`, `Lines`, `maps.Keys`, `slices.Sorted` в `for … range` |
 
 ## Смежные скиллы
 
@@ -103,6 +104,8 @@ skills/
   golang-service/
     SKILL.md
     references/        # http-client
+  golang-iterators/
+    SKILL.md
 install.sh
 .external/             # смежные скиллы, скачивает install.sh (в git не попадает)
 ```
