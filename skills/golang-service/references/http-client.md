@@ -42,8 +42,7 @@ func (s *Service) sendRequest(
 
 `http.Client` в конструкторе настраивается **явно** (не дефолтный): общий `Timeout`, а в
 `&http.Transport{}` — `DialContext` с `net.Dialer{Timeout}`, `TLSHandshakeTimeout`,
-`TLSClientConfig{InsecureSkipVerify}` и `MaxIdleConnsPerHost`. Конкретные значения — по ситуации
-модуля (`InsecureSkipVerify` — только там, где это осознанно нужно).
+`MaxConnsPerHost` и `MaxIdleConnsPerHost`. Конкретные значения — по ситуации модуля.
 
 ```go
 &http.Client{
@@ -51,7 +50,7 @@ func (s *Service) sendRequest(
 	Transport: &http.Transport{
 		DialContext:         (&net.Dialer{Timeout: 2 * time.Second}).DialContext,
 		TLSHandshakeTimeout: 2 * time.Second,
-		TLSClientConfig:     &tls.Config{InsecureSkipVerify: true},
+		MaxConnsPerHost:     20,
 		MaxIdleConnsPerHost: 20,
 	},
 }
