@@ -80,5 +80,5 @@ for pair := range strings.SplitSeq(line, ";") { … }
 
 ## Проверка
 
-`go vet ./...` и `gofmt -l` как обычно; `golangci-lint` не запускать. На Go ниже 1.24
-`strings.SplitSeq` нет — смотри `go` в `go.mod`.
+`go vet ./...` и `gofmt -l` как обычно. На Go ниже 1.24 `strings.SplitSeq` нет — смотри `go` в
+`go.mod`.
